@@ -614,3 +614,20 @@ select {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
+select {
+  background-color: #020617 !important;
+  color: #e5e7eb !important;
+  border: 1px solid #334155;
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+select:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
