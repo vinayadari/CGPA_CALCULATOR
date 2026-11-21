@@ -108,148 +108,416 @@ export default function App() {
   return (
     <>
       <style>{`
-        body {
-          margin: 0;
-          font-family: system-ui, sans-serif;
-          background: #0f172a;
-          color: #e5e7eb;
-        }
+        
+/* ================================
+   GLOBAL STYLES
+================================ */
 
-        .container {
-          max-width: 900px;
-          margin: auto;
-          padding: 24px;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-        h1 {
-          text-align: center;
-          margin-bottom: 8px;
-        }
+:root {
+  color-scheme: dark;
+}
 
-        .subtitle {
-          text-align: center;
-          color: #94a3b8;
-          margin-bottom: 24px;
-        }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  min-height: 100vh;
+}
 
-        .card {
-          background: #020617;
-          border-radius: 12px;
-          padding: 20px;
-          margin-bottom: 20px;
-        }
+/* ================================
+   MAIN CONTAINER
+================================ */
 
-        .row {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          margin-bottom: 12px;
-          min-height: 42px;
-        }
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 24px;
+}
 
-        .subject {
-          flex: 1;
-          font-size: 16px;
-        }
+/* ================================
+   HEADER
+================================ */
 
-        .credits {
-          width: 70px;
-          min-width: 70px;
-          text-align: center;
-          color: #94a3b8;
-          font-size: 14px;
-        }
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 34px;
+  font-weight: 750;
+  color: #f8fafc;
+}
 
-        .grade-select {
-          width: 105px;
-          flex-shrink: 0;
-        }
+.subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 28px;
+  font-size: 16px;
+}
 
-        select,
-        input {
-          background: #020617;
-          border: 1px solid #334155;
-          color: #e5e7eb;
-          padding: 8px 10px;
-          border-radius: 6px;
-        }
+/* ================================
+   CARDS
+================================ */
 
-        select {
-          cursor: pointer;
-        }
+.card {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s ease;
+}
 
-        input {
-          width: 100%;
-          box-sizing: border-box;
-        }
+.card:hover {
+  border-color: #334155;
+}
 
-        button {
-          width: 100%;
-          padding: 12px;
-          border: none;
-          border-radius: 10px;
-          background: #2563eb;
-          color: white;
-          font-size: 16px;
-          cursor: pointer;
-        }
+.card h2 {
+  font-size: 24px;
+  margin-bottom: 14px;
+  color: #f1f5f9;
+}
 
-        button:hover {
-          background: #1d4ed8;
-        }
+/* ================================
+   SUBJECT ROWS
+================================ */
 
-        .cgpa-grid {
-          display: grid;
-          grid-template-columns:
-            repeat(6, 1fr);
-          gap: 12px;
-        }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  min-height: 42px;
+}
 
-        .result p {
-          margin: 8px 0;
-        }
+.subject {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: #e2e8f0;
+}
 
-        .result strong {
-          color: #60a5fa;
-        }
+.credits {
+  width: 70px;
+  min-width: 70px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
 
-        .total {
-          border-top: 1px solid #334155;
-          margin-top: 16px;
-          padding-top: 16px;
-          color: #94a3b8;
-        }
+/* ================================
+   SELECT DROPDOWN - DARK FIX
+================================ */
 
-        .total strong {
-          color: #60a5fa;
-        }
+select {
+  appearance: auto;
+  -webkit-appearance: auto;
 
-        @media (max-width: 750px) {
-          .cgpa-grid {
-            grid-template-columns:
-              repeat(3, 1fr);
-          }
-        }
+  background-color: #020617 !important;
+  color: #f8fafc !important;
 
-        @media (max-width: 500px) {
-          .row {
-            flex-wrap: wrap;
-            gap: 8px;
-          }
+  border: 1px solid #334155;
+  border-radius: 8px;
 
-          .subject {
-            flex-basis: 100%;
-          }
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
 
-          .credits {
-            text-align: left;
-          }
+  cursor: pointer;
+  outline: none;
 
-          .cgpa-grid {
-            grid-template-columns:
-              repeat(2, 1fr);
-          }
-        }
+  color-scheme: dark;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+select:hover {
+  border-color: #6366f1;
+}
+
+select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Dropdown options */
+
+select option {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+  padding: 10px;
+}
+
+/* Selected option */
+
+select option:checked {
+  background-color: #312e81 !important;
+  color: #ffffff !important;
+}
+
+/* Grade dropdown */
+
+.grade-select {
+  width: 110px;
+  min-width: 110px;
+  flex-shrink: 0;
+  text-align: center;
+  background-color: #020617 !important;
+  color: #ffffff !important;
+}
+
+/* ================================
+   INPUT FIELDS
+================================ */
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+
+  background-color: #020617;
+  color: #f8fafc;
+
+  border: 1px solid #334155;
+  border-radius: 8px;
+
+  padding: 10px 12px;
+  font-size: 15px;
+
+  outline: none;
+  color-scheme: dark;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+input:hover {
+  border-color: #475569;
+}
+
+input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+/* Remove number input arrows */
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ================================
+   PREVIOUS CGPA GRID
+================================ */
+
+.cgpa-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+/* ================================
+   TOTAL CREDITS
+================================ */
+
+.total {
+  border-top: 1px solid #334155;
+  margin-top: 18px;
+  padding-top: 18px;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.total strong {
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+/* ================================
+   CALCULATE BUTTON
+================================ */
+
+button {
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ================================
+   RESULT CARD
+================================ */
+
+.result {
+  margin-top: 22px;
+  border: 1px solid #334155;
+}
+
+.result h2 {
+  margin-bottom: 18px;
+}
+
+.result p {
+  margin: 12px 0;
+  font-size: 16px;
+  color: #cbd5e1;
+}
+
+.result strong {
+  color: #60a5fa;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.result-note {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+/* ================================
+   ERROR MESSAGE
+================================ */
+
+.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+
+  padding: 13px 16px;
+  border-radius: 8px;
+
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 750px) {
+  .container {
+    padding: 20px 16px;
+  }
+
+  .cgpa-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .subject {
+    flex-basis: 100%;
+  }
+
+  .credits {
+    text-align: left;
+    flex: 1;
+  }
+
+  .grade-select {
+    width: 100px;
+    min-width: 100px;
+  }
+
+  .cgpa-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* ================================
+   SELECTION
+================================ */
+
+::selection {
+  background: #6366f1;
+  color: white;
+}
+
       `}</style>
 
       <div className="container">
